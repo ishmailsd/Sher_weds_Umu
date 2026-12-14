@@ -1,0 +1,17 @@
+---
+description: Sheriff & Umu wedding invitation — stack, one-page scene, ticketing, placeholders.
+alwaysApply: true
+---
+
+# Sheriff & Umu
+
+Read `PLAN.md` before adding features.
+
+- Stack matches kisheku_anniv: Next.js 16 App Router, Tailwind v4, Prisma 6 + MongoDB, `jose` admin cookie, `src/proxy.ts`.
+- MongoDB: `prisma generate` then `prisma db push`. Never `prisma migrate`.
+- One public scene (`/`). Personal link `/invite/[token]` is that same scene with the ticket open. Do not add a second guest design.
+- Ticket QR encodes the invite URL. Only `attending === "yes"` gets a QR. Resend keeps the same token.
+- Ushers (`USHER_EMAIL`) reach `/admin/check-in` only.
+- Event copy lives in `src/lib/constants.ts`. Leave date and venue unconfirmed until the couple provides them. Do not invent a date, venue, or couple photo.
+- Theme is plum, orchid, and baby pink. Glass sits on the gradient background. Sheets and the ticket are solid panels (portal to `document.body`), not glass stacked on glass.
+- Do not add registry, payments, guest photo uploads, SMS, or cloud storage unless asked.

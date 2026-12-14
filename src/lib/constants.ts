@@ -1,0 +1,61 @@
+// ============================================================
+// SITE COPY — Sheriff & Umu
+//
+// This is the only file to edit when the date, venue, dress,
+// schedule, or portrait arrive. See PLAN.md.
+//
+// Leave dateConfirmed false until the couple provides a date.
+// Venue is confirmed (JC Banquet Hall). Portrait stays null until
+// the photoshoot. The S & U monogram is hardcoded in FloatingRing.
+// ============================================================
+
+export const SITE_CONFIG = {
+  couple: {
+    name1: "Sheriff Koroma",
+    name2: "Umu Hawa Bah",
+    combinedName: "Sheriff Koroma & Umu Hawa Bah",
+    /** Path under /public, or null until a portrait exists. */
+    portrait: null as string | null,
+  },
+  hostsLine: "Together with their families",
+  welcome:
+    "With joy in our hearts, we invite you to witness the beginning of our life together.",
+  event: {
+    dateConfirmed: false,
+    /** ISO date, only read when dateConfirmed is true. Example: "2026-12-20" */
+    date: "",
+    displayDate: "Date to be announced",
+    time: {
+      ceremony: "",
+      reception: "",
+    },
+    venue: {
+      confirmed: true,
+      name: "JC Banquet Hall",
+      shortName: "JC Banquet Hall",
+      address: "26 Bailey Street, Brookfields, Freetown",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=JC+Banquet+Hall+26+Bailey+Street+Brookfields+Freetown",
+      mapsEmbedUrl:
+        "https://maps.google.com/maps?q=JC+Banquet+Hall,+26+Bailey+Street,+Brookfields,+Freetown&z=16&output=embed",
+    },
+    dresscode: "To be announced",
+  },
+};
+
+export type ScheduleItem = { label: string; time: string };
+
+/** Shown in the Details sheet once it has rows. */
+export const EVENT_SCHEDULE: ScheduleItem[] = [];
+
+export function eventWhenLabel(): string {
+  if (SITE_CONFIG.event.dateConfirmed && SITE_CONFIG.event.displayDate) {
+    return SITE_CONFIG.event.displayDate;
+  }
+  return "Date to be announced";
+}
+
+export function eventWhereLabel(): string | null {
+  if (!SITE_CONFIG.event.venue.confirmed) return null;
+  return SITE_CONFIG.event.venue.shortName || SITE_CONFIG.event.venue.name;
+}

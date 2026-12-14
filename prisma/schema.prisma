@@ -1,0 +1,80 @@
+// ============================================================
+// Sheriff & Umu — wedding invitation (MongoDB + Prisma 6)
+//
+// Prisma v6: MongoDB is not supported in Prisma 7 yet.
+// After any change to this file:
+//   1. npx prisma generate
+//   2. npx prisma db push     (never `prisma migrate` with MongoDB)
+//
+// Frontend:
+//   Guest ticket  GET/PATCH /api/invite/[token]
+//                 shape: PublicInvite in src/lib/types.ts
+//   Admin list    GET/POST  /api/admin/invites
+//   Check-in      POST      /api/admin/invites/check-in
+//   One party = one token = one QR (the URL /invite/<token>).
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ── INVITE / TICKETING (one party = one QR) ─────────────────
+// Admin composes at send time → private /invite/<token> → WhatsApp.
+// Accepting on that link reveals the ticket QR (same URL).
+// Door check-in parses that URL or the guest's name.
+
+model InviteParty {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  token          String    @unique
+  displayName    String
+  phone          String?
+  email          String?
+  seatsAllowed   Int       @default(1)
+  /** null = no reply yet; "yes" | "no" after the guest submits the ticket */
+  attending      String?
+  seatsClaimed   Int?
+  guestNames     String[]  @default([])
+  message        String?
+  tableNumber    String?
+  tableNotes     String?
+  checkedInAt    DateTime?
+  checkedInCount Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([attending])
+  @@index([checkedInAt])
+  @@map("invite_parties")
+}
+
+// ── RSVP FEED (admin dashboard) ──────────────────────────────
+// Created when a guest replies. Shown on /admin. Not a second inbox app.
+
+model AdminNotification {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  type      String
+  title     String
+  body      String?
+  relatedId String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("admin_notifications")
+}
+
+// ── RATE LIMITING (admin login) ──────────────────────────────
+
+model RateLimitEntry {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  key         String   @unique
+  count       Int      @default(1)
+  windowStart DateTime @default(now())
+
+  @@map("rate_limit_entries")
+}
