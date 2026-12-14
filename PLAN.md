@@ -39,7 +39,7 @@ There is no public RSVP form on the homepage. Replies happen only on a composed 
 | `/admin/login` | Admin or usher | Email + password. Env credentials, bcrypt, httpOnly cookie, 24h. |
 | `/admin` | Admin | Counts and recent replies. |
 | `/admin/invites` | Admin | Compose a party, copy link, WhatsApp, edit seats and table, delete. Soft duplicate warning on phone/email. |
-| `/admin/check-in` | Admin or usher | Paste the ticket link or type a name. Mark arrival, including a partial party. |
+| `/admin/check-in` | Admin or usher | Paste ticket link, search by name, or Scan QR (Chrome on Android). Mark arrival, including a partial party. |
 
 Ushers only reach check-in. Resend uses the **same** token. Delete kills the old link.
 
@@ -75,13 +75,13 @@ See `.env.example`.
 
 ## Left out on purpose
 
-Registry and Monime, guest photos and cloud storage, SMS, email, ashobi, meal choice, and a camera QR scanner. Check-in is paste-or-name, which is what the door actually used. Add any of these only when this invitation needs them.
+Registry and Monime, guest photos and cloud storage, SMS, email, ashobi, and meal choice. Check-in supports paste/name plus Chrome-Android QR scan (`BarcodeDetector`). Add other extras only when this invitation needs them.
 
 ## Done when
 
 - `/` shows the ring, the invitation card, the peeking ticket, and the glass menu.
 - Ticket, map, and itinerary open and close from the menu. The peek opens the ticket.
 - `/invite/<token>` opens the ticket. Yes shows a QR of that URL. No does not.
-- Admin can create a link, copy it, open WhatsApp, and check a guest in.
+- Admin can create a link, open WhatsApp (or copy), and check a guest in (paste, name, or Scan QR on Android Chrome).
 - An usher cannot open the compose page.
 - `npm run build` succeeds.

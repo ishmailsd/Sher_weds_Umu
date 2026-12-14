@@ -17,7 +17,14 @@ const patchSchema = z.object({
   seatsAllowed: z.coerce.number().int().min(1).max(20).optional(),
   phone: z.string().max(25).nullable().optional(),
   email: z.union([z.string().email(), z.literal(""), z.null()]).optional(),
-  tableNumber: z.string().max(40).nullable().optional(),
+  /** Digits only, empty/null to clear. */
+  tableNumber: z
+    .union([
+      z.string().max(10).regex(/^\d*$/, "Table must be digits only"),
+      z.literal(""),
+      z.null(),
+    ])
+    .optional(),
   tableNotes: z.string().max(200).nullable().optional(),
 });
 

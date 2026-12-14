@@ -22,7 +22,13 @@ const createSchema = z.object({
   seatsAllowed: z.coerce.number().int().min(1).max(20),
   phone: z.string().max(25).optional().or(z.literal("")),
   email: z.union([z.string().email(), z.literal("")]).optional(),
-  tableNumber: z.string().max(40).optional().or(z.literal("")),
+  /** Digits only, or empty when tables are unused. */
+  tableNumber: z
+    .string()
+    .max(10)
+    .regex(/^\d*$/, "Table must be digits only")
+    .optional()
+    .or(z.literal("")),
   tableNotes: z.string().max(200).optional().or(z.literal("")),
   forceDuplicate: z.boolean().optional(),
 });

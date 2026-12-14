@@ -23,6 +23,11 @@ function statusLabel(invite: AdminInvite): string {
   return "No reply";
 }
 
+/** Keep table field digits-only while typing. */
+function digitsOnly(value: string) {
+  return value.replace(/\D/g, "").slice(0, 10);
+}
+
 export default function InvitesPage() {
   const [invites, setInvites] = useState<AdminInvite[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -30,6 +35,8 @@ export default function InvitesPage() {
   const [duplicate, setDuplicate] = useState<Duplicate | null>(null);
   const [creating, setCreating] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [lastCreated, setLastCreated] = useState<AdminInvite | null>(null);
+  const [tableDraft, setTableDraft] = useState("");
 
   const load = useCallback(async () => {
     const res = await fetch("/api/admin/invites");
@@ -69,6 +76,7 @@ export default function InvitesPage() {
   ) {
     setCreating(true);
     setNotice(null);
+    setLastCreated(null);
     try {
       const res = await fetch("/api/admin/invites", {
         method: "POST",
@@ -97,7 +105,13 @@ export default function InvitesPage() {
       }
       setDuplicate(null);
       form?.reset();
-      setNotice("Invite created. Copy the link or open WhatsApp.");
+      setTableDraft("");
+      setLastCreated(data.invite);
+      setNotice(
+        data.invite.whatsappUrl
+          ? "Invite created. Open WhatsApp to send it, or copy the link."
+          : "Invite created. Copy the link to share (add a phone to enable WhatsApp)."
+      );
       await load();
     } catch {
       setError("Could not create the invite.");
@@ -122,6 +136,7 @@ export default function InvitesPage() {
       return;
     }
     setInvites((rows) => rows.filter((row) => row.id !== id));
+    if (lastCreated?.id === id) setLastCreated(null);
     setNotice("Invite deleted. That link no longer works.");
   }
 
@@ -132,8 +147,8 @@ export default function InvitesPage() {
           Invites
         </h1>
         <p className="su-muted">
-          One party, one link, one ticket. To resend, copy the same link — don&apos;t create a second
-          party.
+          One party, one link, one ticket. To resend, open WhatsApp or copy the same link — don&apos;t
+          create a second party.
         </p>
         <form
           style={{ marginTop: "1rem" }}
@@ -147,7 +162,7 @@ export default function InvitesPage() {
                 seatsAllowed: Number(body.seatsAllowed ?? 1),
                 phone: String(body.phone ?? ""),
                 email: String(body.email ?? ""),
-                tableNumber: String(body.tableNumber ?? ""),
+                tableNumber: digitsOnly(String(body.tableNumber ?? "")),
                 tableNotes: String(body.tableNotes ?? ""),
               },
               false,
@@ -173,7 +188,16 @@ export default function InvitesPage() {
           </label>
           <label className="su-field">
             Table
-            <input className="su-input" name="tableNumber" maxLength={40} />
+            <input
+              className="su-input"
+              name="tableNumber"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={10}
+              placeholder="Optional — digits only"
+              value={tableDraft}
+              onChange={(e) => setTableDraft(digitsOnly(e.target.value))}
+            />
           </label>
           <label className="su-field">
             Table note
@@ -181,6 +205,18 @@ export default function InvitesPage() {
           </label>
           {error ? <p className="su-error">{error}</p> : null}
           {notice ? <p className="su-muted">{notice}</p> : null}
+          {lastCreated ? (
+            <div className="su-row-actions" style={{ marginBottom: "0.75rem" }}>
+              {lastCreated.whatsappUrl ? (
+                <a className="su-btn" href={lastCreated.whatsappUrl} target="_blank" rel="noreferrer">
+                  Open in WhatsApp
+                </a>
+              ) : null}
+              <button type="button" className="su-btn-ghost" onClick={() => copyLink(lastCreated.inviteUrl)}>
+                Copy link
+              </button>
+            </div>
+          ) : null}
           <button className="su-btn" type="submit" disabled={creating}>
             {creating ? "Creating…" : "Create invite"}
           </button>
@@ -198,8 +234,8 @@ export default function InvitesPage() {
                     Copy link
                   </button>
                   {match.whatsappUrl ? (
-                    <a className="su-btn-ghost" href={match.whatsappUrl} target="_blank" rel="noreferrer">
-                      WhatsApp
+                    <a className="su-btn" href={match.whatsappUrl} target="_blank" rel="noreferrer">
+                      Open in WhatsApp
                     </a>
                   ) : null}
                 </div>
@@ -260,6 +296,11 @@ function InviteRow({
   const [confirming, setConfirming] = useState(false);
   const [saving, setSaving] = useState(false);
   const [rowError, setRowError] = useState<string | null>(null);
+  const [tableEdit, setTableEdit] = useState(invite.tableNumber ?? "");
+
+  useEffect(() => {
+    if (editing) setTableEdit(invite.tableNumber ?? "");
+  }, [editing, invite.tableNumber]);
 
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -275,7 +316,7 @@ function InviteRow({
           seatsAllowed: Number(body.seatsAllowed ?? invite.seatsAllowed),
           phone: String(body.phone ?? ""),
           email: String(body.email ?? ""),
-          tableNumber: String(body.tableNumber ?? ""),
+          tableNumber: digitsOnly(String(body.tableNumber ?? "")),
           tableNotes: String(body.tableNotes ?? ""),
         }),
       });
@@ -304,14 +345,14 @@ function InviteRow({
       </p>
       {invite.message ? <p className="su-muted">“{invite.message}”</p> : null}
       <div className="su-row-actions">
+        {invite.whatsappUrl ? (
+          <a className="su-btn" href={invite.whatsappUrl} target="_blank" rel="noreferrer">
+            Open in WhatsApp
+          </a>
+        ) : null}
         <button type="button" className="su-btn-ghost" onClick={onCopy}>
           Copy link
         </button>
-        {invite.whatsappUrl ? (
-          <a className="su-btn-ghost" href={invite.whatsappUrl} target="_blank" rel="noreferrer">
-            WhatsApp
-          </a>
-        ) : null}
         <button type="button" className="su-btn-ghost" onClick={onEdit}>
           {editing ? "Close" : "Edit"}
         </button>
@@ -352,7 +393,16 @@ function InviteRow({
           </label>
           <label className="su-field">
             Table
-            <input className="su-input" name="tableNumber" defaultValue={invite.tableNumber ?? ""} />
+            <input
+              className="su-input"
+              name="tableNumber"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={10}
+              placeholder="Optional — digits only"
+              value={tableEdit}
+              onChange={(e) => setTableEdit(digitsOnly(e.target.value))}
+            />
           </label>
           <label className="su-field">
             Table note

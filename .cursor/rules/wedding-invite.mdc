@@ -11,7 +11,8 @@ Read `PLAN.md` before adding features.
 - MongoDB: `prisma generate` then `prisma db push`. Never `prisma migrate`.
 - One public scene (`/`). Personal link `/invite/[token]` is that same scene with the ticket open. Do not add a second guest design.
 - Ticket QR encodes the invite URL. Only `attending === "yes"` gets a QR. Resend keeps the same token.
-- Ushers (`USHER_EMAIL`) reach `/admin/check-in` only.
+- Ushers (`USHER_EMAIL`) reach `/admin/check-in` only (paste/name + Chrome Android QR scan).
+- Table numbers are digits-only (optional). WhatsApp send is an explicit Open in WhatsApp button after create.
 - Event copy lives in `src/lib/constants.ts`. Leave date and venue unconfirmed until the couple provides them. Do not invent a date, venue, or couple photo.
 - Background stack: optional soft `BACKGROUND_SLIDES` under plum wash; `FRAME_FLORAL` arcs inside the glass; optional `CHERRY_BLOSSOMS`. Modes: `"wash"` | `"slides"`.
 - Remembered commits: `2474cae` (glass + gold ring + slides), `c594f2f` (floral arcs + cherry blossoms).

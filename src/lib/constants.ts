@@ -34,10 +34,13 @@ export const SITE_CONFIG = {
       name: "JC Banquet Hall",
       shortName: "JC Banquet Hall",
       address: "26 Bailey Street, Brookfields, Freetown",
+      /** JC Guest House / Banquet Hall — lat,lng keeps the embed pin centered. */
+      lat: 8.4752322,
+      lng: -13.2437147,
       mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=JC+Banquet+Hall+26+Bailey+Street+Brookfields+Freetown",
+        "https://www.google.com/maps/search/?api=1&query=8.4752322,-13.2437147",
       mapsEmbedUrl:
-        "https://maps.google.com/maps?q=JC+Banquet+Hall,+26+Bailey+Street,+Brookfields,+Freetown&z=16&output=embed",
+        "https://maps.google.com/maps?q=8.4752322,-13.2437147&ll=8.4752322,-13.2437147&z=17&output=embed",
     },
     dresscode: "To be announced",
   },

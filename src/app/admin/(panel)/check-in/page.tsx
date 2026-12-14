@@ -1,7 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ScanLine } from "lucide-react";
 import type { DoorInvite } from "@/lib/types";
+
+/**
+ * Door check-in (admin + usher):
+ *   - paste ticket URL / token, or search by name
+ *   - Scan QR via camera (Chrome on Android — BarcodeDetector)
+ */
 
 function expected(invite: DoorInvite) {
   return invite.seatsClaimed ?? invite.seatsAllowed;
@@ -20,16 +27,31 @@ export default function CheckInPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [cameraOn, setCameraOn] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const scanLoopRef = useRef<number | null>(null);
 
-  async function search(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function stopCamera() {
+    if (scanLoopRef.current) cancelAnimationFrame(scanLoopRef.current);
+    scanLoopRef.current = null;
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    setCameraOn(false);
+  }
+
+  useEffect(() => () => stopCamera(), []);
+
+  async function lookup(raw: string) {
+    const q = raw.trim();
+    if (!q) return;
     setPending(true);
     setError(null);
     setMessage(null);
     setSelected(null);
     setMatches([]);
     try {
-      const res = await fetch(`/api/admin/invites/lookup?q=${encodeURIComponent(query.trim())}`);
+      const res = await fetch(`/api/admin/invites/lookup?q=${encodeURIComponent(q)}`);
       const data = (await res.json()) as {
         invite?: DoorInvite | null;
         matches?: DoorInvite[];
@@ -42,10 +64,70 @@ export default function CheckInPage() {
       }
       setSelected(data.invite ?? null);
       setMatches(data.matches ?? []);
+      setQuery(q);
     } catch {
       setError("Could not search.");
     } finally {
       setPending(false);
+    }
+  }
+
+  async function search(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    await lookup(query);
+  }
+
+  async function startCamera() {
+    setError(null);
+    const BD = (
+      window as unknown as {
+        BarcodeDetector?: new (opts: { formats: string[] }) => {
+          detect: (source: ImageBitmapSource) => Promise<Array<{ rawValue: string }>>;
+        };
+      }
+    ).BarcodeDetector;
+
+    if (!BD) {
+      setError("Camera scan needs Chrome on Android. Paste the ticket link or search by name.");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setCameraOn(true);
+      await new Promise((r) => setTimeout(r, 50));
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+      }
+
+      const detector = new BD({ formats: ["qr_code"] });
+      const tick = async () => {
+        if (!videoRef.current || videoRef.current.readyState < 2) {
+          scanLoopRef.current = requestAnimationFrame(tick);
+          return;
+        }
+        try {
+          const codes = await detector.detect(videoRef.current);
+          if (codes[0]?.rawValue) {
+            const value = codes[0].rawValue;
+            stopCamera();
+            await lookup(value);
+            return;
+          }
+        } catch {
+          /* keep scanning */
+        }
+        scanLoopRef.current = requestAnimationFrame(tick);
+      };
+      scanLoopRef.current = requestAnimationFrame(tick);
+    } catch {
+      setError("Could not open camera. Paste the ticket link or search by name.");
+      stopCamera();
     }
   }
 
@@ -86,7 +168,9 @@ export default function CheckInPage() {
       <h1 className="su-hosts" style={{ fontSize: "2.2rem" }}>
         Check-in
       </h1>
-      <p className="su-muted">Paste the ticket link, or type the guest&apos;s name.</p>
+      <p className="su-muted">
+        Scan the ticket QR (Chrome on Android), paste the ticket link, or type the guest&apos;s name.
+      </p>
       <form onSubmit={search} style={{ marginTop: "1rem" }}>
         <label className="su-field">
           Ticket or name
@@ -95,13 +179,41 @@ export default function CheckInPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Link, or Aminata"
-            required
+            autoCapitalize="words"
+            autoCorrect="off"
           />
         </label>
-        <button className="su-btn" type="submit" disabled={pending}>
-          {pending ? "Looking…" : "Find"}
-        </button>
+        <div className="su-row-actions">
+          <button className="su-btn" type="submit" disabled={pending || !query.trim()}>
+            {pending ? "Looking…" : "Find"}
+          </button>
+          <button
+            type="button"
+            className="su-btn-ghost"
+            onClick={() => (cameraOn ? stopCamera() : void startCamera())}
+          >
+            <ScanLine size={16} strokeWidth={1.75} aria-hidden />
+            {cameraOn ? "Stop camera" : "Scan QR"}
+          </button>
+        </div>
       </form>
+
+      {cameraOn ? (
+        <video
+          ref={videoRef}
+          className="su-scan-video"
+          muted
+          playsInline
+          style={{
+            marginTop: "0.75rem",
+            width: "100%",
+            aspectRatio: "1",
+            borderRadius: "16px",
+            background: "#000",
+            objectFit: "cover",
+          }}
+        />
+      ) : null}
 
       {error ? <p className="su-error">{error}</p> : null}
       {message ? <p className="su-muted">{message}</p> : null}
