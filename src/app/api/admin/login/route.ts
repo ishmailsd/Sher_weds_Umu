@@ -9,6 +9,9 @@ import { ADMIN_COOKIE, SESSION_COOKIE_OPTIONS, signAdminSession } from "@/lib/se
  * Body: { email, password }
  * 200 { success: true, role: "admin" | "usher" } and sets admin_session (24h).
  * Frontend: /admin/login → /admin, or /admin/check-in for an usher.
+ *
+ * Vercel env required: DATABASE_URL, ADMIN_SESSION_SECRET, ADMIN_EMAIL,
+ * ADMIN_PASSWORD_HASH (raw bcrypt, no quotes / \$).
  */
 
 const loginSchema = z.object({
@@ -19,11 +22,23 @@ const loginSchema = z.object({
 export async function POST(req: NextRequest) {
   try {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-    const { allowed } = await adminLoginLimiter(ip);
-    if (!allowed) {
+
+    try {
+      const { allowed } = await adminLoginLimiter(ip);
+      if (!allowed) {
+        return NextResponse.json(
+          { error: "Too many attempts. Try again in 15 minutes." },
+          { status: 429 }
+        );
+      }
+    } catch (rateErr) {
+      console.error("[admin/login] rate limit / database", rateErr);
       return NextResponse.json(
-        { error: "Too many attempts. Try again in 15 minutes." },
-        { status: 429 }
+        {
+          error:
+            "Server cannot reach the database. Check DATABASE_URL on Vercel (Production).",
+        },
+        { status: 500 }
       );
     }
 
@@ -34,7 +49,19 @@ export async function POST(req: NextRequest) {
 
     if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD_HASH) {
       console.error("[admin/login] ADMIN_EMAIL / ADMIN_PASSWORD_HASH not configured");
-      return NextResponse.json({ error: "Server configuration error." }, { status: 500 });
+      return NextResponse.json(
+        { error: "Server configuration error: admin credentials not set." },
+        { status: 500 }
+      );
+    }
+
+    const secret = process.env.ADMIN_SESSION_SECRET;
+    if (!secret || secret.startsWith("generate_")) {
+      console.error("[admin/login] ADMIN_SESSION_SECRET not configured");
+      return NextResponse.json(
+        { error: "Server configuration error: session secret not set." },
+        { status: 500 }
+      );
     }
 
     const matched = await authenticateAdminCredentials(parsed.data.email, parsed.data.password);

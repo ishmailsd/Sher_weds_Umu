@@ -112,27 +112,27 @@
 }
 
 .glass {
-  background: rgba(255, 246, 248, 0.01);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  border: 1px solid rgba(249, 198, 213, 0.26);
+  background: rgba(255, 246, 248, 0.11);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+  border: 1px solid rgba(249, 198, 213, 0.3);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 rgba(255, 246, 248, 0.14);
+    0 16px 40px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 246, 248, 0.22);
 }
 
-/* Invite card — soft blur so photoshoot still reads through */
+/* Invite card — readable frost; photoshoot still soft underneath */
 .su-card.glass {
-  background: rgba(255, 246, 248, 0.01);
-  backdrop-filter: blur(14px) saturate(115%);
-  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  background: rgba(255, 246, 248, 0.12);
+  backdrop-filter: blur(30px) saturate(125%);
+  -webkit-backdrop-filter: blur(30px) saturate(125%);
 }
 
-/* Dock — same near-clear glass */
+/* Dock — match invite frost */
 .su-dock.glass {
-  background: rgba(255, 246, 248, 0.01);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  background: rgba(255, 246, 248, 0.12);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
 }
 
 /* ── Scene ── */
@@ -547,9 +547,9 @@
   border: 1px solid rgba(249, 198, 213, 0.28);
   border-bottom: none;
   border-radius: 14px 14px 0 0;
-  background: rgba(255, 246, 248, 0.01);
-  backdrop-filter: blur(12px) saturate(115%);
-  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  background: rgba(255, 246, 248, 0.12);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
   color: rgba(255, 246, 248, 0.88);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -574,7 +574,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  overflow: hidden;
+  /* overflow lives on .su-floral-inset — overflow:hidden on this node kills backdrop-filter in Chrome */
   isolation: isolate;
 }
 
@@ -838,23 +838,23 @@
   max-height: min(86vh, 760px);
   overflow: auto;
   border-radius: 24px;
-  background: rgba(255, 246, 248, 0.01);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  border: 1px solid rgba(249, 198, 213, 0.28);
+  background: rgba(255, 246, 248, 0.12);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+  border: 1px solid rgba(249, 198, 213, 0.3);
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 246, 248, 0.14);
+    inset 0 1px 0 rgba(255, 246, 248, 0.22);
   color: #fff6f8;
 }
 
 .su-modal-ticket {
   width: min(680px, 100%);
   background:
-    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(249, 198, 213, 0.04), transparent 50%),
-    rgba(255, 246, 248, 0.01);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
+    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(249, 198, 213, 0.06), transparent 50%),
+    rgba(255, 246, 248, 0.12);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
 }
 
 .su-modal-head {
@@ -1035,6 +1035,42 @@
   background: rgba(255, 255, 255, 0.05);
   color: #fff6f8;
   padding: 0.7rem 0.8rem;
+}
+
+.su-password-wrap {
+  position: relative;
+}
+
+.su-password-wrap .su-input {
+  padding-right: 2.75rem;
+}
+
+.su-password-toggle {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 246, 248, 0.72);
+  cursor: pointer;
+  padding: 0;
+}
+
+.su-password-toggle:hover {
+  color: #fff6f8;
+  background: rgba(255, 246, 248, 0.08);
+}
+
+.su-password-toggle:focus-visible {
+  outline: 2px solid #f9c6d5;
+  outline-offset: 2px;
 }
 
 .su-input:focus {
