@@ -52,7 +52,20 @@ export type ScheduleItem = { label: string; time: string };
 export const EVENT_SCHEDULE: ScheduleItem[] = [];
 
 /**
- * Full-bleed background slider (placeholders until final photoshoot selects).
+ * Background mode for the guest scene (behind the glass + floral frame).
+ * - "wash"   → dark plum / baby-pink highlights only
+ * - "slides" → photoshoot crossfade (BACKGROUND_SLIDES)
+ */
+export const BACKGROUND_MODE: "wash" | "slides" = "wash";
+
+/**
+ * Foreground floral frame around the invite card (not full-bleed body bg).
+ * flowers2 = dense pink/purple arrangement.
+ */
+export const FRAME_FLORAL = "/images/flowers2.jpg";
+
+/**
+ * Full-bleed background slider when BACKGROUND_MODE is "slides".
  * Paths under /public. Add or replace files in public/images/sliders/.
  */
 export const BACKGROUND_SLIDES: string[] = [

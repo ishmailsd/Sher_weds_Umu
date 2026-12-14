@@ -8,6 +8,7 @@ import {
   rememberInviteToken,
 } from "@/lib/inviteStorage";
 import type { PublicInvite } from "@/lib/types";
+import { FloralFrame } from "@/components/invite/FloralFrame";
 import { ItineraryBody, MapBody } from "@/components/invite/InfoSheets";
 import { FloatingRing } from "@/components/invite/FloatingRing";
 import { Overlay } from "@/components/invite/Overlay";
@@ -126,6 +127,7 @@ export function InviteStage({
           Ticket
         </button>
         <article className="su-card glass">
+          <FloralFrame />
           <p className="su-eyebrow">You are invited</p>
           <h1 className="su-names">
             <span>{SITE_CONFIG.couple.name1}</span>
