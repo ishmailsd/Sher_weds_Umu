@@ -45,7 +45,10 @@ export const SITE_CONFIG = {
 
 export type ScheduleItem = { label: string; time: string };
 
-/** Shown in the Details sheet once it has rows. */
+/**
+ * Day-of itinerary (Itinerary menu). Empty → placeholder on the sheet.
+ * Example: { label: "Ceremony", time: "2:30 PM" }
+ */
 export const EVENT_SCHEDULE: ScheduleItem[] = [];
 
 export function eventWhenLabel(): string {

@@ -16,7 +16,7 @@ The references are a lit object floating over a dark reflective floor, and a car
 2. **The scene.** A glass disc (monogram *S & U*) floats and a light travels around its rim. Under it, the invitation card is the pedestal: names, one welcome line, date and venue when they exist.
 3. **The ticket.** A second card peeks from behind the invitation. Opening it (peek, or the left menu) brings a solid ticket forward, toward the camera, with a spring. The ticket is solid plum, not another blur layer, so the QR and the reply form stay readable.
 
-**Left menu.** A frosted-glass rail: Invite, Ticket, Map, Details. On a phone it sits along the bottom so it does not cover the card.
+**Left menu.** A frosted-glass rail: Invite, Ticket, Map, Itinerary. On a phone it sits along the bottom so it does not cover the card. The itinerary sheet is only the day-of schedule (`EVENT_SCHEDULE`); when/where stay on the card and Map.
 
 **Motion.** The ring bobs. The rim light rotates. The ticket enters with perspective. `prefers-reduced-motion` turns the loops off.
 
@@ -25,7 +25,7 @@ The references are a lit object floating over a dark reflective floor, and a car
 ## What the guest does
 
 1. Opens `/` and reads the invitation.
-2. Opens **Ticket**, **Map**, or **Details** from the menu or the peeking card. One sheet at a time. Escape or the backdrop closes it.
+2. Opens **Ticket**, **Map**, or **Itinerary** from the menu or the peeking card. One sheet at a time. Escape or the backdrop closes it.
 3. A personal link `/invite/<token>` is the same page, and the ticket opens immediately.
 4. On that ticket they reply yes or no. **Yes** reveals the QR. The QR is the invite URL, same as Kisheku, so the door can paste it at check-in. **No** does not issue a scannable ticket.
 5. The token is remembered on that phone (`localStorage`, key `sher_wed_invite_token`) so **Ticket** on `/` finds their card again. The token in the URL is the real credential. Storage is only a bookmark.
@@ -58,7 +58,7 @@ Edit only `src/lib/constants.ts`.
 | Date | `event.dateConfirmed = true`, `event.date` (`YYYY-MM-DD`), `event.displayDate` |
 | Ceremony / reception | `event.time.ceremony`, `event.time.reception` |
 | Venue | Done: JC Banquet Hall, 26 Bailey Street, Brookfields, Freetown (`event.venue` in constants) |
-| Dress, schedule, welcome | `event.dresscode`, `EVENT_SCHEDULE`, `welcome` |
+| Dress, itinerary, welcome | `event.dresscode`, `EVENT_SCHEDULE` (itinerary rows), `welcome` |
 | Portrait | Put a file in `public/images/` and set `couple.portrait` to that path |
 
 Until `dateConfirmed` / `venue.confirmed` are true, the page says the date or venue is still to come, and the countdown and map stay hidden. Do not invent a date.
@@ -80,7 +80,7 @@ Registry and Monime, guest photos and cloud storage, SMS, email, ashobi, meal ch
 ## Done when
 
 - `/` shows the ring, the invitation card, the peeking ticket, and the glass menu.
-- Ticket, map, and details open and close from the menu. The peek opens the ticket.
+- Ticket, map, and itinerary open and close from the menu. The peek opens the ticket.
 - `/invite/<token>` opens the ticket. Yes shows a QR of that URL. No does not.
 - Admin can create a link, copy it, open WhatsApp, and check a guest in.
 - An usher cannot open the compose page.

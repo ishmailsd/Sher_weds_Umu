@@ -28,7 +28,7 @@ sher_wed_umu/
     │       ├── invite/[token]/   # GET ticket, PATCH reply
     │       └── admin/            # login, invites, lookup, check-in, summary
     ├── components/
-    │   ├── invite/               # Ring, menu, ticket sheet, map, details
+    │   ├── invite/               # Ring, menu, ticket sheet, map, itinerary
     │   └── admin/
     └── lib/
         ├── constants.ts          # Names, date, venue — edit this when details arrive

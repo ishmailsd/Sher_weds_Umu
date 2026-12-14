@@ -8,7 +8,7 @@ import {
   rememberInviteToken,
 } from "@/lib/inviteStorage";
 import type { PublicInvite } from "@/lib/types";
-import { DetailsBody, MapBody } from "@/components/invite/InfoSheets";
+import { ItineraryBody, MapBody } from "@/components/invite/InfoSheets";
 import { FloatingRing } from "@/components/invite/FloatingRing";
 import { Overlay } from "@/components/invite/Overlay";
 import { SideDock, type DockPanel } from "@/components/invite/SideDock";
@@ -164,8 +164,8 @@ export function InviteStage({
       <Overlay open={panel === "map"} title="Location" onClose={close}>
         <MapBody />
       </Overlay>
-      <Overlay open={panel === "details"} title="Details" onClose={close}>
-        <DetailsBody />
+      <Overlay open={panel === "itinerary"} title="Itinerary" onClose={close}>
+        <ItineraryBody />
       </Overlay>
     </main>
   );

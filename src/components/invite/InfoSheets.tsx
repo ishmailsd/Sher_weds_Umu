@@ -1,55 +1,32 @@
 "use client";
 
-import { EVENT_SCHEDULE, SITE_CONFIG, eventWhenLabel, eventWhereLabel } from "@/lib/constants";
+import { EVENT_SCHEDULE, SITE_CONFIG } from "@/lib/constants";
 
-export function DetailsBody() {
-  const { event } = SITE_CONFIG;
-  const where = eventWhereLabel();
-  const times = [
-    event.time.ceremony ? `Ceremony ${event.time.ceremony}` : null,
-    event.time.reception ? `Reception ${event.time.reception}` : null,
-  ].filter(Boolean);
+/** Day-of order of events. Fill EVENT_SCHEDULE in constants when ready. */
+export function ItineraryBody() {
+  const hasSchedule = EVENT_SCHEDULE.length > 0;
 
   return (
     <div className="su-sheet-body">
-      <h2>The day</h2>
-      <p className="su-muted">{SITE_CONFIG.welcome}</p>
-      <dl className="su-dl">
-        <div>
-          <dt>When</dt>
-          <dd>{eventWhenLabel()}</dd>
-        </div>
-        <div>
-          <dt>Where</dt>
-          <dd>{where ?? event.venue.name}</dd>
-        </div>
-        {event.venue.confirmed && event.venue.address ? (
-          <div>
-            <dt>Address</dt>
-            <dd>{event.venue.address}</dd>
-          </div>
-        ) : null}
-        {times.length > 0 ? (
-          <div>
-            <dt>Time</dt>
-            <dd>{times.join(" · ")}</dd>
-          </div>
-        ) : null}
-        <div>
-          <dt>Dress</dt>
-          <dd>{event.dresscode}</dd>
-        </div>
-      </dl>
-      {EVENT_SCHEDULE.length > 0 ? (
-        <ul className="su-schedule">
-          {EVENT_SCHEDULE.map((item) => (
-            <li key={item.label}>
-              <span>{item.label}</span>
-              <span>{item.time}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <h2>Itinerary</h2>
+      {hasSchedule ? (
+        <>
+          <p className="su-muted">How the day unfolds.</p>
+          <ul className="su-schedule">
+            {EVENT_SCHEDULE.map((item) => (
+              <li key={item.label}>
+                <span>{item.label}</span>
+                <span>{item.time}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="su-muted">
+          The order of the day is still being written. Check back here once Sheriff and Umu share the
+          itinerary.
+        </p>
+      )}
     </div>
   );
 }
