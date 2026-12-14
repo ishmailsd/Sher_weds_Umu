@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Great_Vibes, Lato } from "next/font/google";
 import { BackgroundSlider } from "@/components/BackgroundSlider";
+import { CherryBlossoms } from "@/components/CherryBlossoms";
 import { SITE_CONFIG } from "@/lib/constants";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${greatVibes.variable} ${cormorant.variable} ${lato.variable}`}>
       <body>
         <BackgroundSlider />
+        <CherryBlossoms />
         {children}
       </body>
     </html>

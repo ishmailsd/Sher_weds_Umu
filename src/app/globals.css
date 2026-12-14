@@ -419,6 +419,67 @@
   }
 }
 
+/* Cherry blossoms — soft pink petals falling like snow */
+.su-blossoms {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.su-blossom {
+  position: absolute;
+  top: -24px;
+  border-radius: 70% 10% 60% 40%;
+  background: linear-gradient(
+    145deg,
+    #ffe6f0 0%,
+    #f9c6d5 45%,
+    #f4a4c0 100%
+  );
+  box-shadow:
+    0 0 6px rgba(249, 198, 213, 0.45),
+    inset -2px -2px 4px rgba(196, 100, 140, 0.2);
+  opacity: 0.85;
+  animation-name: su-blossom-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.su-blossom::after {
+  content: "";
+  position: absolute;
+  inset: 18% 22%;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.55),
+    transparent 60%
+  );
+}
+
+@keyframes su-blossom-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--su-drift, 16px), 110vh, 0) rotate(var(--su-spin, 360deg));
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-blossoms {
+    display: none;
+  }
+}
+
 .su-plinth {
   position: relative;
   width: min(440px, 100%);

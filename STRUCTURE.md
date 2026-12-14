@@ -28,8 +28,9 @@ sher_wed_umu/
     │       ├── invite/[token]/   # GET ticket, PATCH reply
     │       └── admin/            # login, invites, lookup, check-in, summary
     ├── components/
-    │   ├── BackgroundSlider.tsx  # Photoshoot slides behind plum wash
-    │   ├── invite/               # Ring, menu, ticket sheet, map, itinerary
+    │   ├── BackgroundSlider.tsx  # Wash or photoshoot slides
+    │   ├── CherryBlossoms.tsx    # Optional falling pink petals
+    │   ├── invite/               # Ring, FloralFrame, ticket/map/itinerary
     │   └── admin/
     ├── lib/
     │   ├── constants.ts          # Names, date, venue, BACKGROUND_SLIDES

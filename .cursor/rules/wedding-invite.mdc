@@ -13,5 +13,6 @@ Read `PLAN.md` before adding features.
 - Ticket QR encodes the invite URL. Only `attending === "yes"` gets a QR. Resend keeps the same token.
 - Ushers (`USHER_EMAIL`) reach `/admin/check-in` only.
 - Event copy lives in `src/lib/constants.ts`. Leave date and venue unconfirmed until the couple provides them. Do not invent a date, venue, or couple photo.
-- Background: `BACKGROUND_MODE` — `"wash"` or `"slides"`. `FRAME_FLORAL` is one plate clipped inside the invite glass, masked to TR + BL arcs only. Preferred baseline: `2474cae`.
+- Background stack: optional soft `BACKGROUND_SLIDES` under plum wash; `FRAME_FLORAL` arcs inside the glass; optional `CHERRY_BLOSSOMS`. Modes: `"wash"` | `"slides"`.
+- Remembered commits: `2474cae` (glass + gold ring + slides), `3b61221` (floral arcs + cherry blossoms).
 - Do not add registry, payments, guest photo uploads, SMS, or cloud storage unless asked.

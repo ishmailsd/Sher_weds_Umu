@@ -77,6 +77,9 @@ export const BACKGROUND_SLIDES: string[] = [
 /** Seconds each slide stays before crossfade. */
 export const BACKGROUND_SLIDE_SECONDS = 7;
 
+/** Soft pink cherry petals falling over the scene (trial). */
+export const CHERRY_BLOSSOMS = true;
+
 export function eventWhenLabel(): string {
   if (SITE_CONFIG.event.dateConfirmed && SITE_CONFIG.event.displayDate) {
     return SITE_CONFIG.event.displayDate;
