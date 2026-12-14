@@ -52,22 +52,21 @@ export type ScheduleItem = { label: string; time: string };
 export const EVENT_SCHEDULE: ScheduleItem[] = [];
 
 /**
- * Background mode for the guest scene (behind the glass + floral frame).
- * - "wash"   → dark plum / baby-pink highlights only
- * - "slides" → photoshoot crossfade (BACKGROUND_SLIDES)
+ * Scene stack (back → front):
+ * 1) photoshoot slides (soft) when BACKGROUND_MODE is "slides"
+ * 2) plum / baby-pink wash
+ * 3) invite glass + FRAME_FLORAL arcs inside the card
+ * 4) cherry blossoms
+ *
+ * - "wash"   → no slides, wash only
+ * - "slides" → dimmed couple photos under the wash (atmospheric, not competing with card florals)
  */
-export const BACKGROUND_MODE: "wash" | "slides" = "wash";
+export const BACKGROUND_MODE: "wash" | "slides" = "slides";
 
-/**
- * Foreground floral frame around the invite card (not full-bleed body bg).
- * flowers2 = dense pink/purple arrangement.
- */
+/** flowers2 plate clipped inside the invite glass (TR + BL arcs). */
 export const FRAME_FLORAL = "/images/flowers2.jpg";
 
-/**
- * Full-bleed background slider when BACKGROUND_MODE is "slides".
- * Paths under /public. Add or replace files in public/images/sliders/.
- */
+/** Photoshoot slides under the wash when BACKGROUND_MODE is "slides". */
 export const BACKGROUND_SLIDES: string[] = [
   "/images/sliders/couples-1.jpg",
   "/images/sliders/couples-2.jpg",
@@ -75,9 +74,9 @@ export const BACKGROUND_SLIDES: string[] = [
 ];
 
 /** Seconds each slide stays before crossfade. */
-export const BACKGROUND_SLIDE_SECONDS = 7;
+export const BACKGROUND_SLIDE_SECONDS = 8;
 
-/** Soft pink cherry petals falling over the scene (trial). */
+/** Soft pink cherry petals over the scene. */
 export const CHERRY_BLOSSOMS = true;
 
 export function eventWhenLabel(): string {

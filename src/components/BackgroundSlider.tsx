@@ -9,8 +9,8 @@ import {
 } from "@/lib/constants";
 
 /**
- * Stage backdrop: plum/pink wash, optionally with photoshoot slides.
- * Florals around the glass live in FloralFrame (foreground), not here.
+ * Stage backdrop: optional soft photoshoot slides under a plum wash.
+ * Florals live inside the glass (FloralFrame); blossoms are a separate layer.
  */
 export function BackgroundSlider() {
   const reduce = useReducedMotion();
@@ -28,7 +28,7 @@ export function BackgroundSlider() {
   }, [useSlides, reduce, slides.length]);
 
   return (
-    <div className="app-bg" aria-hidden="true">
+    <div className={`app-bg${useSlides ? " app-bg--slides" : ""}`} aria-hidden="true">
       {useSlides ? (
         <div className="app-bg-slides">
           {slides.map((src, i) => (

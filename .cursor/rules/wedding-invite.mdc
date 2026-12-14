@@ -14,5 +14,5 @@ Read `PLAN.md` before adding features.
 - Ushers (`USHER_EMAIL`) reach `/admin/check-in` only.
 - Event copy lives in `src/lib/constants.ts`. Leave date and venue unconfirmed until the couple provides them. Do not invent a date, venue, or couple photo.
 - Background stack: optional soft `BACKGROUND_SLIDES` under plum wash; `FRAME_FLORAL` arcs inside the glass; optional `CHERRY_BLOSSOMS`. Modes: `"wash"` | `"slides"`.
-- Remembered commits: `2474cae` (glass + gold ring + slides), `3b61221` (floral arcs + cherry blossoms).
+- Remembered commits: `2474cae` (glass + gold ring + slides), `c594f2f` (floral arcs + cherry blossoms).
 - Do not add registry, payments, guest photo uploads, SMS, or cloud storage unless asked.

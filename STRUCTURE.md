@@ -28,16 +28,18 @@ sher_wed_umu/
     │       ├── invite/[token]/   # GET ticket, PATCH reply
     │       └── admin/            # login, invites, lookup, check-in, summary
     ├── components/
-    │   ├── BackgroundSlider.tsx  # Wash or photoshoot slides
+    │   ├── BackgroundSlider.tsx  # Soft slides under plum wash
     │   ├── CherryBlossoms.tsx    # Optional falling pink petals
     │   ├── invite/               # Ring, FloralFrame, ticket/map/itinerary
     │   └── admin/
     ├── lib/
-    │   ├── constants.ts          # Names, date, venue, BACKGROUND_SLIDES
+    │   ├── constants.ts          # Copy + BACKGROUND_MODE / FRAME_FLORAL / slides
     │   ├── invite.ts             # Token, WhatsApp link, public JSON shape
     │   └── session.ts            # Admin JWT cookie
-    └── public/images/sliders/    # BACKGROUND_SLIDES placeholders
+    └── public/images/sliders/    # Couple photos for BACKGROUND_SLIDES
 ```
+
+Scene layers (back → front): slides → wash → glass + floral arcs → blossoms.
 
 ## Guest and admin contracts
 

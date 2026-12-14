@@ -68,11 +68,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 30%;
   opacity: 0;
-  transition: opacity 1.4s ease-in-out;
-  transform: scale(1.03);
-  filter: brightness(0.88) saturate(1.05);
+  transition: opacity 1.6s ease-in-out;
+  transform: scale(1.04);
+  /* Dim so slides feel atmospheric under wash + card florals */
+  filter: brightness(0.62) saturate(0.95) contrast(1.05);
 }
 
 .app-bg-slide.is-active {
@@ -92,6 +93,21 @@
       rgba(18, 8, 22, 0.15) 0%,
       rgba(18, 8, 22, 0.28) 55%,
       rgba(8, 4, 12, 0.5) 100%
+    );
+}
+
+/* Stronger veil when slides are on — couple photos stay soft, card florals stay primary */
+.app-bg--slides .app-bg-wash {
+  background-image:
+    radial-gradient(ellipse 55% 40% at 50% 16%, rgba(196, 181, 253, 0.22), transparent 60%),
+    radial-gradient(ellipse 40% 32% at 80% 60%, rgba(249, 198, 213, 0.14), transparent 62%),
+    radial-gradient(ellipse 36% 28% at 16% 74%, rgba(244, 164, 192, 0.1), transparent 60%),
+    linear-gradient(
+      180deg,
+      rgba(12, 6, 18, 0.42) 0%,
+      rgba(18, 8, 22, 0.48) 40%,
+      rgba(18, 8, 22, 0.55) 70%,
+      rgba(8, 4, 12, 0.68) 100%
     );
 }
 
