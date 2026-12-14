@@ -28,12 +28,14 @@ sher_wed_umu/
     │       ├── invite/[token]/   # GET ticket, PATCH reply
     │       └── admin/            # login, invites, lookup, check-in, summary
     ├── components/
+    │   ├── BackgroundSlider.tsx  # Photoshoot slides behind plum wash
     │   ├── invite/               # Ring, menu, ticket sheet, map, itinerary
     │   └── admin/
-    └── lib/
-        ├── constants.ts          # Names, date, venue — edit this when details arrive
-        ├── invite.ts             # Token, WhatsApp link, public JSON shape
-        └── session.ts            # Admin JWT cookie
+    ├── lib/
+    │   ├── constants.ts          # Names, date, venue, BACKGROUND_SLIDES
+    │   ├── invite.ts             # Token, WhatsApp link, public JSON shape
+    │   └── session.ts            # Admin JWT cookie
+    └── public/images/sliders/    # BACKGROUND_SLIDES placeholders
 ```
 
 ## Guest and admin contracts

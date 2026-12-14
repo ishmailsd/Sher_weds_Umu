@@ -6,9 +6,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 
 /**
- * Solid sheet portaled to document.body.
- * Glass is reserved for the dock and the invitation card, which sit on the
- * gradient. Stacking blur over blur makes the ticket and the map hard to read.
+ * Glass sheet portaled to document.body.
+ * Same clear frost language as the invite card and dock; backdrop dims the stage.
  */
 
 type OverlayProps = {

@@ -22,7 +22,14 @@ export function FloatingRing() {
         transition={float ? { duration: 7.5, repeat: Infinity, ease: "easeInOut" } : undefined}
       >
         <div className="su-ring">
-          <div className="su-ring-rim" aria-hidden="true" />
+          {/* Outer gold + orchid mid band + inner gold — mixed with current blush rim */}
+          <div className="su-ring-rim su-ring-rim--outer" aria-hidden="true" />
+          <div className="su-ring-rim su-ring-rim--mid" aria-hidden="true" />
+          <div className="su-ring-rim-inner" aria-hidden="true" />
+          <div className="su-ring-sparks" aria-hidden="true">
+            <span className="su-spark su-spark--a" />
+            <span className="su-spark su-spark--b" />
+          </div>
           <div className="su-ring-face">
             {portrait ? (
               <img src={portrait} alt="Sheriff Koroma and Umu Hawa Bah" className="su-portrait" />

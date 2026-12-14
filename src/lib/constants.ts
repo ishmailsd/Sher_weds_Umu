@@ -51,6 +51,19 @@ export type ScheduleItem = { label: string; time: string };
  */
 export const EVENT_SCHEDULE: ScheduleItem[] = [];
 
+/**
+ * Full-bleed background slider (placeholders until final photoshoot selects).
+ * Paths under /public. Add or replace files in public/images/sliders/.
+ */
+export const BACKGROUND_SLIDES: string[] = [
+  "/images/sliders/couples-1.jpg",
+  "/images/sliders/couples-2.jpg",
+  "/images/sliders/couples-3.jpg",
+];
+
+/** Seconds each slide stays before crossfade. */
+export const BACKGROUND_SLIDE_SECONDS = 7;
+
 export function eventWhenLabel(): string {
   if (SITE_CONFIG.event.dateConfirmed && SITE_CONFIG.event.displayDate) {
     return SITE_CONFIG.event.displayDate;

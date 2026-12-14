@@ -13,5 +13,5 @@ Read `PLAN.md` before adding features.
 - Ticket QR encodes the invite URL. Only `attending === "yes"` gets a QR. Resend keeps the same token.
 - Ushers (`USHER_EMAIL`) reach `/admin/check-in` only.
 - Event copy lives in `src/lib/constants.ts`. Leave date and venue unconfirmed until the couple provides them. Do not invent a date, venue, or couple photo.
-- Theme is plum, orchid, and baby pink. Glass sits on the gradient background. Sheets and the ticket are solid panels (portal to `document.body`), not glass stacked on glass.
+- Background is `BACKGROUND_SLIDES` in constants (`public/images/sliders/`) with a plum wash; glass blurs that stage. Clear glass on invite, dock, and overlays (portal to `document.body`).
 - Do not add registry, payments, guest photo uploads, SMS, or cloud storage unless asked.
