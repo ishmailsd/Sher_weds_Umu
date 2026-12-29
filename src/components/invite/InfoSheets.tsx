@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EVENT_SCHEDULE, SITE_CONFIG, WEDDING_PARTY } from "@/lib/constants";
+import { EVENT_SCHEDULE, SITE_CONFIG, WEDDING_PARTY, eventWhenLabel } from "@/lib/constants";
 
-/** Honour guest, wedding party, dress, and day-of schedule. */
+/** Date, wedding party, dress, and day-of schedule. Venue stays on the card and Map. */
 export function DetailsBody() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [canScroll, setCanScroll] = useState(false);
@@ -35,6 +35,11 @@ export function DetailsBody() {
       <div className="su-sheet-body">
         <h2>Details</h2>
         <p className="su-muted">Those standing with Sheriff and Umu.</p>
+
+        <section className="su-party-block">
+          <h3>When</h3>
+          <p className="su-party-name">{eventWhenLabel()}</p>
+        </section>
 
         <section className="su-party-block">
           <h3>{WEDDING_PARTY.goodMammie.title}</h3>

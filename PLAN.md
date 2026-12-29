@@ -16,7 +16,7 @@ The references are a lit object floating over a dark reflective floor, and a car
 2. **The scene.** A glass disc (monogram *S & U*) floats and a light travels around its rim. Under it, the invitation card is the pedestal: names, one welcome line, date and venue when they exist. The invitation line sits on the peeking ticket so the script names stay clear.
 3. **The ticket.** A second card peeks from behind the invitation. The peek reads **You are invited**. Opening it (peek, or the left menu) brings a solid ticket forward, toward the camera, with a spring. The ticket is solid plum, not another blur layer, so the QR and the reply form stay readable.
 
-**Left menu.** A frosted-glass rail: Invite, Ticket, Map, Details. On a phone it sits along the bottom so it does not cover the card. The Details sheet holds the wedding party (`WEDDING_PARTY`), dress, and day-of schedule (`EVENT_SCHEDULE`); when/where stay on the card and Map.
+**Left menu.** A frosted-glass rail: Invite, Ticket, Map, Details. On a phone it sits along the bottom so it does not cover the card. The Details sheet holds the date, wedding party (`WEDDING_PARTY`), dress, and day-of schedule (`EVENT_SCHEDULE`). The date also stays on the card; the venue stays on the card and Map.
 
 **Motion.** The ring bobs. The rim light rotates. The ticket enters with perspective. `prefers-reduced-motion` turns the loops off.
 
