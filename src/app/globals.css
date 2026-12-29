@@ -933,11 +933,66 @@
 
 .su-map {
   width: 100%;
-  height: 240px;
+  height: 300px;
   border: 0;
   border-radius: 16px;
   margin-top: 0.9rem;
   background: #120816;
+}
+
+.su-details {
+  position: relative;
+}
+
+.su-party-block {
+  margin-top: 1.15rem;
+}
+
+.su-party-block h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f9c6d5;
+  font-weight: 600;
+}
+
+.su-party-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.su-party-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.su-party-list li {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  padding: 0.38rem 0;
+  border-top: 1px solid rgba(249, 198, 213, 0.18);
+}
+
+.su-scroll-hint {
+  position: sticky;
+  bottom: 0;
+  margin: 0;
+  padding: 1.4rem 1.35rem 0.85rem;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 248, 0.82);
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 8, 22, 0) 0%,
+    rgba(18, 8, 22, 0.72) 55%,
+    rgba(18, 8, 22, 0.92) 100%
+  );
 }
 
 /* ── Ticket ── */

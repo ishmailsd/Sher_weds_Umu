@@ -40,16 +40,41 @@ export const SITE_CONFIG = {
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=8.4752322,-13.2437147",
       mapsEmbedUrl:
-        "https://maps.google.com/maps?q=8.4752322,-13.2437147&ll=8.4752322,-13.2437147&z=17&output=embed",
+        "https://maps.google.com/maps?q=JC+Banquet+Hall@8.4752322,-13.2437147&ll=8.4752322,-13.2437147&z=17&iwloc=A&output=embed",
     },
     dresscode: "To be announced",
   },
 };
 
+/**
+ * Wedding party on the Details sheet. Confirm spellings with the couple.
+ * Order: Good-Mammie, then bridesmaids, then groomsmen.
+ */
+export const WEDDING_PARTY = {
+  goodMammie: {
+    title: "Good-Mammie",
+    name: "Mariama K Juldeh Jalloh",
+  },
+  bridesmaids: [
+    "Aminata Barrie",
+    "Alda Beckley Thomas",
+    "Theresa Gbenda",
+    "Zainab Adama Bah",
+    "Mabinty Sesay",
+  ],
+  groomsmen: [
+    "Amadu Wurie Barrie",
+    "Abubakarr Bah",
+    "Abdulai Joseph Mansaray",
+    "Abdul Karim Conteh",
+    "Ibrahim Bangura",
+  ],
+};
+
 export type ScheduleItem = { label: string; time: string };
 
 /**
- * Day-of itinerary (Itinerary menu). Empty → placeholder on the sheet.
+ * Day-of schedule on the Details sheet. Empty → placeholder line.
  * Example: { label: "Ceremony", time: "2:30 PM" }
  */
 export const EVENT_SCHEDULE: ScheduleItem[] = [];

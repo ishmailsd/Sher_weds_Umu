@@ -9,7 +9,7 @@ import {
 } from "@/lib/inviteStorage";
 import type { PublicInvite } from "@/lib/types";
 import { FloralFrame } from "@/components/invite/FloralFrame";
-import { ItineraryBody, MapBody } from "@/components/invite/InfoSheets";
+import { DetailsBody, MapBody } from "@/components/invite/InfoSheets";
 import { FloatingRing } from "@/components/invite/FloatingRing";
 import { Overlay } from "@/components/invite/Overlay";
 import { SideDock, type DockPanel } from "@/components/invite/SideDock";
@@ -166,8 +166,8 @@ export function InviteStage({
       <Overlay open={panel === "map"} title="Location" onClose={close}>
         <MapBody />
       </Overlay>
-      <Overlay open={panel === "itinerary"} title="Itinerary" onClose={close}>
-        <ItineraryBody />
+      <Overlay open={panel === "details"} title="Details" onClose={close}>
+        <DetailsBody />
       </Overlay>
     </main>
   );

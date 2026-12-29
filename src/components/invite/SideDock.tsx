@@ -2,13 +2,13 @@
 
 import { Heart, ListOrdered, MapPin, Ticket } from "lucide-react";
 
-export type DockPanel = "ticket" | "map" | "itinerary";
+export type DockPanel = "ticket" | "map" | "details";
 
 const ITEMS: { id: DockPanel | "invite"; label: string; icon: typeof Heart }[] = [
   { id: "invite", label: "Invite", icon: Heart },
   { id: "ticket", label: "Ticket", icon: Ticket },
   { id: "map", label: "Map", icon: MapPin },
-  { id: "itinerary", label: "Itinerary", icon: ListOrdered },
+  { id: "details", label: "Details", icon: ListOrdered },
 ];
 
 export function SideDock({

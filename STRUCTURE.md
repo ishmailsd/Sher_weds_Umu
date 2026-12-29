@@ -30,7 +30,7 @@ sher_wed_umu/
     ├── components/
     │   ├── BackgroundSlider.tsx  # Soft slides under plum wash
     │   ├── CherryBlossoms.tsx    # Optional falling pink petals
-    │   ├── invite/               # Ring, FloralFrame, ticket/map/itinerary
+    │   ├── invite/               # Ring, FloralFrame, ticket/map/details
     │   └── admin/
     ├── lib/
     │   ├── constants.ts          # Copy + BACKGROUND_MODE / FRAME_FLORAL / slides

@@ -1,32 +1,95 @@
 "use client";
 
-import { EVENT_SCHEDULE, SITE_CONFIG } from "@/lib/constants";
+import { useEffect, useRef, useState } from "react";
+import { EVENT_SCHEDULE, SITE_CONFIG, WEDDING_PARTY } from "@/lib/constants";
 
-/** Day-of order of events. Fill EVENT_SCHEDULE in constants when ready. */
-export function ItineraryBody() {
+/** Honour guest, wedding party, dress, and day-of schedule. */
+export function DetailsBody() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState(false);
   const hasSchedule = EVENT_SCHEDULE.length > 0;
+  const dress = SITE_CONFIG.event.dresscode?.trim();
+
+  useEffect(() => {
+    const modal = rootRef.current?.closest(".su-modal");
+    if (!(modal instanceof HTMLElement)) return;
+
+    const check = () => {
+      const remaining = modal.scrollHeight - modal.clientHeight - modal.scrollTop;
+      setCanScroll(remaining > 16);
+    };
+
+    check();
+    modal.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    const frame = window.requestAnimationFrame(check);
+    return () => {
+      modal.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <div className="su-sheet-body">
-      <h2>Itinerary</h2>
-      {hasSchedule ? (
-        <>
-          <p className="su-muted">How the day unfolds.</p>
-          <ul className="su-schedule">
-            {EVENT_SCHEDULE.map((item) => (
-              <li key={item.label}>
-                <span>{item.label}</span>
-                <span>{item.time}</span>
-              </li>
+    <div className="su-details" ref={rootRef}>
+      <div className="su-sheet-body">
+        <h2>Details</h2>
+        <p className="su-muted">Those standing with Sheriff and Umu.</p>
+
+        <section className="su-party-block">
+          <h3>{WEDDING_PARTY.goodMammie.title}</h3>
+          <p className="su-party-name">{WEDDING_PARTY.goodMammie.name}</p>
+        </section>
+
+        <section className="su-party-block">
+          <h3>Bridesmaids</h3>
+          <ul className="su-party-list">
+            {WEDDING_PARTY.bridesmaids.map((name) => (
+              <li key={name}>{name}</li>
             ))}
           </ul>
-        </>
-      ) : (
-        <p className="su-muted">
-          The order of the day is still being written. Check back here once Sheriff and Umu share the
-          itinerary.
+        </section>
+
+        <section className="su-party-block">
+          <h3>Groomsmen</h3>
+          <ul className="su-party-list">
+            {WEDDING_PARTY.groomsmen.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </section>
+
+        {dress ? (
+          <section className="su-party-block">
+            <h3>Dress</h3>
+            <p className="su-party-name">{dress}</p>
+          </section>
+        ) : null}
+
+        <section className="su-party-block">
+          <h3>Schedule</h3>
+          {hasSchedule ? (
+            <ul className="su-schedule">
+              {EVENT_SCHEDULE.map((item) => (
+                <li key={item.label}>
+                  <span>{item.label}</span>
+                  <span>{item.time}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="su-muted">
+              The order of the day is still being written. Check back here once Sheriff and Umu share
+              the schedule.
+            </p>
+          )}
+        </section>
+      </div>
+      {canScroll ? (
+        <p className="su-scroll-hint" aria-hidden="true">
+          Scroll for more
         </p>
-      )}
+      ) : null}
     </div>
   );
 }
