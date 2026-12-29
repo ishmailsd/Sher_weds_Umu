@@ -6,7 +6,7 @@ See `PLAN.md` for the design and the product rules.
 
 - Next.js 16 App Router, `src/proxy.ts` for admin auth
 - Tailwind CSS v4 and glass styles in `src/app/globals.css`
-- Fonts: Great Vibes, Cormorant Garamond, Lato
+- Fonts: Great Vibes, Cormorant Garamond, Lato — latin woff2 self-hosted in `src/app/fonts` via `next/font/local`
 - MongoDB + Prisma 6 (`prisma db push`, never migrate)
 - Tickets: `InviteParty` → `/invite/<token>` → QR of that URL → `/admin/check-in`
 
@@ -21,6 +21,8 @@ sher_wed_umu/
     ├── proxy.ts                  # /admin session gate (usher → check-in only)
     ├── app/
     │   ├── page.tsx              # Public invitation
+    │   ├── layout.tsx            # Root layout + next/font/local
+    │   ├── fonts/                # Latin woff2 + OFL licenses
     │   ├── invite/[token]/       # Same page, ticket open, this party loaded
     │   ├── admin/(panel)/        # Dashboard, invites, check-in
     │   ├── admin/login/

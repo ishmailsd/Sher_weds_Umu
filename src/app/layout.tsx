@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Great_Vibes, Lato } from "next/font/google";
+import localFont from "next/font/local";
 import { BackgroundSlider } from "@/components/BackgroundSlider";
 import { CherryBlossoms } from "@/components/CherryBlossoms";
 import { SITE_CONFIG } from "@/lib/constants";
 import "./globals.css";
 
-const greatVibes = Great_Vibes({
+const greatVibes = localFont({
+  src: "./fonts/great-vibes-latin.woff2",
   weight: "400",
-  subsets: ["latin"],
+  display: "swap",
   variable: "--font-great-vibes",
-  display: "swap",
+  adjustFontFallback: false,
 });
 
-const cormorant = Cormorant_Garamond({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-600.woff2", weight: "600", style: "normal" },
+  ],
+  display: "swap",
   variable: "--font-cormorant",
-  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const lato = Lato({
-  weight: ["300", "400", "700"],
-  subsets: ["latin"],
-  variable: "--font-lato",
+const lato = localFont({
+  src: [
+    { path: "./fonts/lato-latin-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/lato-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/lato-latin-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
+  variable: "--font-lato",
 });
 
 export const metadata: Metadata = {

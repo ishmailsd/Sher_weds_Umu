@@ -8,6 +8,7 @@ alwaysApply: true
 Read `PLAN.md` before adding features.
 
 - Stack matches kisheku_anniv: Next.js 16 App Router, Tailwind v4, Prisma 6 + MongoDB, `jose` admin cookie, `src/proxy.ts`.
+- Fonts are self-hosted latin woff2 in `src/app/fonts` via `next/font/local`. Do not switch back to `next/font/google` (Vercel build flake on extensionless Google URLs). Keep CSS vars `--font-great-vibes`, `--font-cormorant`, `--font-lato`.
 - MongoDB: `prisma generate` then `prisma db push`. Never `prisma migrate`.
 - One public scene (`/`). Personal link `/invite/[token]` is that same scene with the ticket open. Do not add a second guest design.
 - Ticket QR encodes the invite URL. Only `attending === "yes"` gets a QR. Resend keeps the same token.
