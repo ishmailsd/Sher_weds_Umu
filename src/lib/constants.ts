@@ -4,9 +4,9 @@
 // This is the only file to edit when the date, venue, dress,
 // schedule, or portrait arrive. See PLAN.md.
 //
-// Leave dateConfirmed false until the couple provides a date.
-// Venue is confirmed (JC Banquet Hall). Portrait stays null until
-// the photoshoot. The S & U monogram is hardcoded in FloatingRing.
+// Date is Sunday, 31st January 2027. Venue is confirmed (JC Banquet Hall).
+// Portrait stays null until the photoshoot. The S & U monogram is
+// hardcoded in FloatingRing. Ceremony and reception times are still open.
 // ============================================================
 
 export const SITE_CONFIG = {
@@ -21,10 +21,10 @@ export const SITE_CONFIG = {
   welcome:
     "With joy in our hearts, we invite you to witness the beginning of our life together.",
   event: {
-    dateConfirmed: false,
-    /** ISO date, only read when dateConfirmed is true. Example: "2026-12-20" */
-    date: "",
-    displayDate: "Date to be announced",
+    dateConfirmed: true,
+    /** ISO date, only read when dateConfirmed is true. */
+    date: "2027-01-31",
+    displayDate: "Sunday, 31st January 2027",
     time: {
       ceremony: "",
       reception: "",

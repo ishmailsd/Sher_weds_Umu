@@ -36,7 +36,7 @@ Open [http://localhost:3000](http://localhost:3000). Admin is [/admin](http://lo
 
 Set `NEXT_PUBLIC_APP_URL` to the public origin (no trailing slash). Invite links, WhatsApp text, and ticket QR codes are built from it.
 
-Date, venue, dress, and portrait are placeholders. Edit `src/lib/constants.ts` when those details exist. See the table in `PLAN.md`.
+Date and venue are set in `src/lib/constants.ts`. Dress, ceremony times, and portrait are still placeholders. See the table in `PLAN.md`.
 
 ## Scripts
 

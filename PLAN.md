@@ -55,13 +55,13 @@ Edit only `src/lib/constants.ts`.
 
 | When you know it | Set |
 |---|---|
-| Date | `event.dateConfirmed = true`, `event.date` (`YYYY-MM-DD`), `event.displayDate` |
+| Date | Done: Sunday, 31st January 2027 (`event.date` `2027-01-31`) |
 | Ceremony / reception | `event.time.ceremony`, `event.time.reception` |
 | Venue | Done: JC Banquet Hall, 26 Bailey Street, Brookfields, Freetown (`event.venue` in constants) |
 | Dress, wedding party, schedule, welcome | `event.dresscode`, `WEDDING_PARTY`, `EVENT_SCHEDULE`, `welcome` |
 | Portrait | Put a file in `public/images/` and set `couple.portrait` to that path |
 
-Until `dateConfirmed` / `venue.confirmed` are true, the page says the date or venue is still to come, and the countdown and map stay hidden. Do not invent a date.
+Until `dateConfirmed` is true, the page says the date is still to come and the countdown stays hidden. Until `venue.confirmed` is true, the map stays hidden. Do not invent a date or a ceremony time.
 
 Phone numbers typed without a country code are treated as Sierra Leone (`+232`), same helper as Kisheku. A full `+…` number is kept as-is.
 

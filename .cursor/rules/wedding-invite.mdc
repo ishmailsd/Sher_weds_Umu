@@ -14,7 +14,7 @@ Read `PLAN.md` before adding features.
 - Ticket QR encodes the invite URL. Only `attending === "yes"` gets a QR. Resend keeps the same token.
 - Ushers (`USHER_EMAIL`) reach `/admin/check-in` only (paste/name + Chrome Android QR scan).
 - Table numbers are digits-only (optional). WhatsApp send is an explicit Open in WhatsApp button after create.
-- Event copy lives in `src/lib/constants.ts`. Leave date unconfirmed until the couple provides it. Do not invent a date or couple photo. Guest menu: Invite, Ticket, Map, Details (`WEDDING_PARTY` + schedule).
+- Event copy lives in `src/lib/constants.ts`. Date is Sunday, 31st January 2027 (`2027-01-31`). Do not invent ceremony times or a couple photo. Guest menu: Invite, Ticket, Map, Details (`WEDDING_PARTY` + schedule).
 - Background stack: optional soft `BACKGROUND_SLIDES` under plum wash; `FRAME_FLORAL` arcs inside the glass; optional `CHERRY_BLOSSOMS`. Modes: `"wash"` | `"slides"`.
 - Remembered commits: `2474cae` (glass + gold ring + slides), `c594f2f` (floral arcs + cherry blossoms).
 - Do not add registry, payments, guest photo uploads, SMS, or cloud storage unless asked.
