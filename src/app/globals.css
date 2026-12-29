@@ -611,7 +611,7 @@
 }
 
 .su-names {
-  margin: 0.35rem 0 0;
+  margin: 0;
   font-family: var(--font-script);
   font-weight: 400;
   font-size: clamp(3.4rem, 12vw, 5.2rem);

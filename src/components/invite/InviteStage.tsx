@@ -123,12 +123,16 @@ export function InviteStage({
       <FloatingRing />
 
       <div className="su-plinth">
-        <button type="button" className="su-peek" onClick={() => setPanel("ticket")}>
-          Ticket
+        <button
+          type="button"
+          className="su-peek"
+          aria-label="Open ticket"
+          onClick={() => setPanel("ticket")}
+        >
+          You are invited
         </button>
         <article className="su-card glass">
           <FloralFrame />
-          <p className="su-eyebrow">You are invited</p>
           <h1 className="su-names">
             <span>{SITE_CONFIG.couple.name1}</span>
             <span className="su-and">&amp;</span>
